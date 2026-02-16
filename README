@@ -1,0 +1,23 @@
+PC Engine CD Data Packer v3
+
+  by Orion_ [2009-2011]
+
+https://orionsoft.games/
+orionsoft@free.fr
+
+
+This tool is useful when creating PC Engine CD programs.
+It allows you to pack multiple files into one single file with data aligned on 2048 bytes (one CD sector) boundary.
+You can then use this single file as a Data Overlay and load your files using the defines created by the tool.
+The OFS_ define represent the sector number in the file where the data starts, and the SIZE_ define represent the size of the file in bytes.
+For example you can use the cd_loaddata of HuC as follow:
+cd_loaddata(OVL_MYDATA, OFS_myfile_bin, array, SIZE_myfile_bin);
+
+
+v2:
+Added a "sector_offset" parameter, that will be added to the offset of each file.
+Also added an assembly output if the "reffile" extension is ".inc" instead of ".h"
+
+v3:
+Minor sector alignment bug (was 2048 instead of 2047 ^^)
+Now it should waste less space if your file is multiple of 2048.
